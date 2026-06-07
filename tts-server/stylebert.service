@@ -1,0 +1,15 @@
+[Unit]
+Description=Style-Bert-VITS2 TTS Server
+After=network.target sound.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=%h/Style-Bert-VITS2-API
+ExecStart=%h/start_tts_server.sh
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
